@@ -9,21 +9,21 @@ reads well both when browsing the repo and on the Wiki tab.
 
 | Section | What's inside |
 |---------|---------------|
-| [Getting Started](getting-started/quick-start) | Quick start, installation, importing a ROM, first launch |
-| [User Guide](user-guide/profiles) | Every user-facing feature — saves, display, audio, input, cheats, navigation… |
-| [Widgets](widgets/overview) | The floating panels (inventory, checks, cheats, navigation, debug, logs, dataset) |
-| [Architecture](architecture/overview) | Zones & invariants, the WASM bridge, asset extraction, navigation, Electron/IPC |
-| [Game Hooks Reference](hooks/overview) | Every `Wasm*` export and `GameHook_*` callback crossing the C↔JS boundary |
-| [Contributing](contributing/index) | Build from source, WASM build, coding standards, testing, design system |
-| [Project](project/known-limitations) | Known limitations, release notes, credits, security |
+| [Getting Started](getting-started-quick-start) | Quick start, installation, importing a ROM, first launch |
+| [User Guide](user-guide-profiles) | Every user-facing feature — saves, display, audio, input, cheats, navigation… |
+| [Widgets](widgets-overview) | The floating panels (inventory, checks, cheats, navigation, debug, logs, dataset) |
+| [Architecture](architecture-overview) | Zones & invariants, the WASM bridge, asset extraction, navigation, Electron/IPC |
+| [Game Hooks Reference](hooks-overview) | Every `Wasm*` export and `GameHook_*` callback crossing the C↔JS boundary |
+| [Contributing](contributing-index) | Build from source, WASM build, coding standards, testing, design system |
+| [Project](project-known-limitations) | Known limitations, release notes, credits, security |
 
 The full navigation menu is [`_Sidebar.md`](_Sidebar) (rendered as the Wiki sidebar).
 
 ## Conventions
 
 - **Short, single-purpose files**, grouped into deep logical folders — same philosophy as the code
-  ([coding standards](contributing/coding-standards)).
-- Every doc starts with a `<!-- @layer docs @kind doc -->` tag (see [file tagging](contributing/file-tagging)).
+  ([coding standards](contributing-coding-standards)).
+- Every doc starts with a `<!-- @layer docs @kind doc -->` tag (see [file tagging](contributing-file-tagging)).
 - Links are relative `.md` paths so they resolve both in-repo and on the Wiki.
 
 ## Wiki sync
