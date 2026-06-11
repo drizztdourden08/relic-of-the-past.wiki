@@ -20,11 +20,11 @@ When a ROM is imported, the app extracts all game assets — graphics, maps, aud
 `zelda3_assets.dat` blob the game core loads. This is a **one-time** step that takes a few seconds.
 
 Unlike the original PC port, **no Python is required**: extraction is a pure-TypeScript pipeline (see
-[Asset-Extraction Pipeline](../architecture/asset-extraction.md) for how it works).
+[Asset-Extraction Pipeline](../architecture/asset-extraction) for how it works).
 
 ## Related data, per ROM
 
-The [Data Manager](../user-guide/data-manager.md) manages everything keyed to a ROM:
+The [Data Manager](../user-guide/data-manager) manages everything keyed to a ROM:
 
 - **Sprites** — extract/cache per-ROM sprite PNGs (used by debug/tracker tooling).
 - **Languages** — extract translations (English, French, …) for in-game dialogue.
@@ -32,9 +32,9 @@ The [Data Manager](../user-guide/data-manager.md) manages everything keyed to a 
 
 ## Then create a profile
 
-A ROM by itself doesn't start a game — you play through a [profile](../user-guide/profiles.md) that
-references the ROM plus a language and (optionally) an MSU pack. See [Quick Start](quick-start.md) or
-the full [First Launch](first-launch.md) walkthrough.
+A ROM by itself doesn't start a game — you play through a [profile](../user-guide/profiles) that
+references the ROM plus a language and (optionally) an MSU pack. See [Quick Start](quick-start) or
+the full [First Launch](first-launch) walkthrough.
 
 > **Never commit ROMs or extracted assets.** They're gitignored and stay on your machine; see the
-> [Copyright / Media Gate](../contributing/copyright-gate.md).
+> [Copyright / Media Gate](../contributing/copyright-gate).

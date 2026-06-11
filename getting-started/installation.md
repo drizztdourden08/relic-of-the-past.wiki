@@ -102,7 +102,7 @@ Installs to `/opt/` with a desktop entry. Auto-update is supported.
 | Linux | AppImage | ✅ Yes |
 | Linux | .deb | ✅ Yes |
 
-See [Auto-Update](../user-guide/auto-update.md) for details on how the update system works.
+See [Auto-Update](../user-guide/auto-update) for details on how the update system works.
 
 ---
 

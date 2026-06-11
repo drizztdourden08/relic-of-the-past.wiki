@@ -15,12 +15,12 @@ bar or Menu → **Widgets**; multiple can be open at once.
 
 | Widget | Purpose |
 |--------|---------|
-| [Inventory](inventory.md) | Live grid of the items Link currently owns. |
-| [Checks](checks.md) | Tracker for every collectible check — status, grouping, filtering, search. |
-| [Cheats](cheats.md) | Give items and edit stats/combat/bottles in real time. |
-| [Navigation](navigation.md) | Minimaps, flood-fill pathfinding, connection/screen editors, dataset status. |
-| [Debug](debug.md) | Live read-out of game state (mode, HUD, inventory, dungeon progress…). |
-| [Logs](logs.md) | Real-time app/game/input log viewer. |
+| [Inventory](inventory) | Live grid of the items Link currently owns. |
+| [Checks](checks) | Tracker for every collectible check — status, grouping, filtering, search. |
+| [Cheats](cheats) | Give items and edit stats/combat/bottles in real time. |
+| [Navigation](navigation) | Minimaps, flood-fill pathfinding, connection/screen editors, dataset status. |
+| [Debug](debug) | Live read-out of game state (mode, HUD, inventory, dungeon progress…). |
+| [Logs](logs) | Real-time app/game/input log viewer. |
 
-> Widget data comes from the running game through the bridge ([game hooks](../hooks/overview.md)) and
+> Widget data comes from the running game through the bridge ([game hooks](../hooks/overview)) and
 > the Zustand stores in `apps/desktop/src/stores/`.

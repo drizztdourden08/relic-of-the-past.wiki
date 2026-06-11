@@ -2,8 +2,8 @@
 # Controller Calibration
 
 The **Input Calibration** view (Menu → controller diagnostics / the input-tester page) detects your
-controller and tunes its analog inputs. Complements [Input & Controllers](input-controllers.md)
-(button mapping) and [Haptics](haptics.md) (rumble).
+controller and tunes its analog inputs. Complements [Input & Controllers](input-controllers)
+(button mapping) and [Haptics](haptics) (rumble).
 
 ## What you can calibrate
 
@@ -23,4 +23,4 @@ controller and tunes its analog inputs. Complements [Input & Controllers](input-
   `readTriggerCalibration`/`writeTriggerCalibration`), so a controller stays calibrated across profiles.
 
 Button **bindings** (which controller button maps to which SNES/app action) are saved separately as
-per-profile input profiles — see [Input & Controllers](input-controllers.md).
+per-profile input profiles — see [Input & Controllers](input-controllers).

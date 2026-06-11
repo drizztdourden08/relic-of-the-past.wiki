@@ -2,7 +2,7 @@
 # Sprite Tools
 
 Tooling for extracting and inspecting the game's sprites, per ROM. Mostly developer-facing, surfaced
-in the [Data Manager](data-manager.md)'s **Sprites** tab and the Sprite Debug view.
+in the [Data Manager](data-manager)'s **Sprites** tab and the Sprite Debug view.
 
 ## What's available
 
@@ -22,5 +22,5 @@ specific sprite rather than assuming it exists.
 
 When judging whether an on-screen sprite is correct, compare against the **real extracted PNG** at
 `%AppData%\relic-of-the-past\sprites\<rom-stem>\*.png` rather than eyeballing the scaled pixel art —
-see [Rendering & Pixel Art](../architecture/rendering-pixel-art.md) and the
+see [Rendering & Pixel Art](../architecture/rendering-pixel-art) and the
 `interpret-game-screenshot` skill.

@@ -2,9 +2,9 @@
 # Adding a WASM Function
 
 Crossing the C↔TS boundary touches **two places**. Miss one and it fails silently (dead-code
-stripped) or throws at the `ccall`. Do both, then [rebuild WASM](building-wasm.md). Pick the
+stripped) or throws at the `ccall`. Do both, then [rebuild WASM](building-wasm). Pick the
 direction first. (The repo's `add-wasm-function` skill scaffolds this; see the
-[hooks reference](../hooks/overview.md) for the existing surface and buffer conventions.)
+[hooks reference](../hooks/overview) for the existing surface and buffer conventions.)
 
 ## Direction A — TypeScript calls into C (`Wasm*` export)
 
@@ -42,7 +42,7 @@ const bytes = mod.HEAPU8.subarray(ptr, ptr + N);                       // read t
 ```
 
 Guard on module readiness like the existing helpers, document the buffer layout, and follow the
-[coding standards](coding-standards.md) (exports at end, destructure first line).
+[coding standards](coding-standards) (exports at end, destructure first line).
 
 ## Direction B — C calls into JS (event callback)
 
@@ -65,7 +65,7 @@ event. **This is the only sanctioned reason to edit `zelda3/`**: a single call l
 
 ## Finally
 
-1. [Rebuild WASM](building-wasm.md) — C changes don't take effect until rebuilt.
+1. [Rebuild WASM](building-wasm) — C changes don't take effect until rebuilt.
 2. Restart `npm run dev`.
 3. Trigger the function/event and confirm. A "function not found" at `ccall` means the C function is
    missing its `EMSCRIPTEN_KEEPALIVE` tag or the WASM wasn't rebuilt.

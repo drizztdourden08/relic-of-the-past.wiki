@@ -15,7 +15,7 @@ The randomizer primitive: replace the item a given chest yields. JS registers `(
 
 When a chest opens, the vendored game code calls the callback `GameHook_OverrideChestItem(room_id,
 original_item)`. It scans the override table and returns the replacement item id (or the original if
-none matches). This is a pure C→C hook — see [Callbacks](callbacks.md) for the full callback surface.
+none matches). This is a pure C→C hook — see [Callbacks](callbacks) for the full callback surface.
 
 ```mermaid
 flowchart TD

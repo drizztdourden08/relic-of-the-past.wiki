@@ -40,6 +40,6 @@ Public surface is the barrel `shared/asset-extraction/index.ts`.
 ## Where it runs
 
 Extraction is driven from the Electron main process when a profile/ROM is imported (see
-[Data Manager](../user-guide/data-manager.md) and [Importing a ROM](../getting-started/importing-a-rom.md)).
+[Data Manager](../user-guide/data-manager) and [Importing a ROM](../getting-started/importing-a-rom)).
 Because `shared/` is the leaf zone, the extractor stays pure and testable — no Electron or DOM
-dependencies (see the [architecture invariants](overview.md)).
+dependencies (see the [architecture invariants](overview)).

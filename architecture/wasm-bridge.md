@@ -3,7 +3,7 @@
 
 The bridge is the **trickiest part of the codebase**: the seam where TypeScript talks to the
 compiled C game core. This page is the mental model; the exhaustive function list is the
-[Game Hooks Reference](../hooks/overview.md).
+[Game Hooks Reference](../hooks/overview).
 
 ## What gets built
 
@@ -27,7 +27,7 @@ the TS app loads a committed prebuilt module, so day-to-day work needs no Emscri
 
 The bridge module (`lib/game/`) is a **Facade**: it's the *only* TypeScript allowed to touch the WASM
 module. The renderer reaches the game through it — never a raw `ccall`/`HEAPU8` elsewhere (an
-[architecture invariant](overview.md)).
+[architecture invariant](overview)).
 
 ```
 apps/desktop/src/lib/game/
@@ -51,7 +51,7 @@ const bytes = mod.HEAPU8.subarray(ptr, ptr + 40);
 ```
 
 The parsers in `lib/game/bridge/ui-bridge-parser.ts` and `tracker/` turn those buffers into typed
-objects. Each buffer's layout is documented per-function in the [hooks reference](../hooks/overview.md).
+objects. Each buffer's layout is documented per-function in the [hooks reference](../hooks/overview).
 
 ## The 2-place rule
 
@@ -64,4 +64,4 @@ Adding a boundary function touches two places:
 2. **JS `ccall` wrapper** in `lib/game/`.
 
 Then rebuild WASM. Forget the `KEEPALIVE` tag and the symbol won't be callable; skip the rebuild and C
-edits simply don't take effect. Full procedure: [Adding a WASM Function](../contributing/adding-a-wasm-function.md).
+edits simply don't take effect. Full procedure: [Adding a WASM Function](../contributing/adding-a-wasm-function).

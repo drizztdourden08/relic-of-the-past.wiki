@@ -16,7 +16,7 @@ version/platform. You'll get an acknowledgement, and we'll coordinate disclosure
 A desktop Electron app that talks to USB/HID controllers, reads user-provided ROMs, and runs a WASM
 game core. Of particular interest:
 
-- Electron main ↔ renderer IPC and the preload bridge ([Electron & IPC](../architecture/electron-ipc.md)).
+- Electron main ↔ renderer IPC and the preload bridge ([Electron & IPC](../architecture/electron-ipc)).
 - Filesystem access — ROM loading, profiles, saves, config.
 - USB/HID device handling.
 

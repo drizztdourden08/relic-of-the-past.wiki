@@ -20,7 +20,7 @@ drop). `method` distinguishes receipt styles. Drives the inventory/checks tracke
 ### `window.__onHapticEvent(type, param)`
 Fired by the eight haptic hooks in `haptic_events.c`. `type` is the event enum below; `param` carries
 intensity-ish data (damage, item id, swing type) or `0`. The renderer maps these to controller
-rumble — see [Haptics](../user-guide/haptics.md). `type` **must** match `HapticEventType` in the JS
+rumble — see [Haptics](../user-guide/haptics). `type` **must** match `HapticEventType` in the JS
 `haptics` module.
 
 | `type` | Hook | `param` |
@@ -41,7 +41,7 @@ tracing behavior, but you don't register anything for them.
 
 | Callback | Called from | Purpose |
 |----------|-------------|---------|
-| `GameHook_OverrideChestItem(room, orig)` | chest-open in `player.c` | Returns the randomizer replacement item (see [Item Overrides](item-overrides.md)). |
+| `GameHook_OverrideChestItem(room, orig)` | chest-open in `player.c` | Returns the randomizer replacement item (see [Item Overrides](item-overrides)). |
 | `GameHook_GetDamageMultiplier()` | `sprite.c` damage calc | Returns the cheat outgoing-damage multiplier. |
 | `GameHook_GetExtraArmorPct()` | `player.c` damage reduction | Returns the cheat extra-armor %. |
 | `GameHook_TriggerCheck(room, chest, item)` | `WasmTriggerCheck` wrapper | Marks a chest check + delivers the item. |
@@ -52,4 +52,4 @@ tracing behavior, but you don't register anything for them.
 A new C→JS event mirrors an export's 2-place rule but in reverse: add the `GameHook_*` function
 (declared in `game_hooks.h`), `EM_ASM` a `window.__on*` call, insert the call-site in the vendored
 core at the right gameplay event, and register the handler in the renderer. See the `add-wasm-function`
-skill and [Adding a WASM Function](../contributing/adding-a-wasm-function.md).
+skill and [Adding a WASM Function](../contributing/adding-a-wasm-function).

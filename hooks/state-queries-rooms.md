@@ -2,7 +2,7 @@
 # State Queries — Rooms & Collision
 
 Collision grids, room geometry, doors, stairs, and dungeon-map placement — the data the
-[navigation engine](../architecture/navigation.md) consumes. All return `HEAPU8` pointers.
+[navigation engine](../architecture/navigation) consumes. All return `HEAPU8` pointers.
 
 **Sources:** `state_queries.c`, `state_queries_grids.c`, `state_queries_rooms.c`, `state_queries_room_exits.c`
 **Bridge:** `lib/game/bridge/room-grids.ts`, `room-layout.ts`, `room-doors.ts`

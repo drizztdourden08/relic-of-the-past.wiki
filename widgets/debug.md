@@ -17,4 +17,4 @@ the engine is doing frame to frame.
 
 Reflects the full per-frame snapshot from `WasmGetGameUIState` (parsed in
 `lib/game/bridge/ui-bridge-parser.ts`, held in `stores/game-ui-store.ts`). The byte layout is
-documented under [Inventory & Progress hooks → WasmGetGameUIState](../hooks/state-queries-inventory.md).
+documented under [Inventory & Progress hooks → WasmGetGameUIState](../hooks/state-queries-inventory).

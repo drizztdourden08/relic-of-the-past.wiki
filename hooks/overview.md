@@ -5,7 +5,7 @@ This section documents **every function that crosses the boundary** between the 
 core and the TypeScript app: the `Wasm*` exports JS calls *into*, and the `GameHook_*` callbacks the
 game fires *out* to JS. If you want to read or drive the running game, this is the surface.
 
-> New to the bridge? Read [Architecture → The WASM Bridge](../architecture/wasm-bridge.md) first for
+> New to the bridge? Read [Architecture → The WASM Bridge](../architecture/wasm-bridge) first for
 > the mental model; this section is the exhaustive catalogue.
 
 ## Two directions
@@ -44,7 +44,7 @@ A new boundary function touches **two places** — miss one and it won't be call
 1. **C impl** in `core/game-hooks/*.c` (or `core/wasm-build/emscripten_*.c`) marked `EMSCRIPTEN_KEEPALIVE`.
 2. **JS wrapper** (`ccall` site) in `apps/desktop/src/lib/game/`.
 
-Full procedure: the `add-wasm-function` skill and [Contributing → Adding a WASM Function](../contributing/adding-a-wasm-function.md).
+Full procedure: the `add-wasm-function` skill and [Contributing → Adding a WASM Function](../contributing/adding-a-wasm-function).
 
 > **Export note.** `EMSCRIPTEN_KEEPALIVE` both retains *and* exports a symbol, so it is the single
 > source of truth for what's callable — the build files carry **no** explicit `EXPORTED_FUNCTIONS`
@@ -55,23 +55,23 @@ Full procedure: the `add-wasm-function` skill and [Contributing → Adding a WAS
 > `WasmLoadSram`, `WasmGetFeatures`, `WasmGetPpuRenderFlags`, `WasmGetRoomCollisionTypeForRoom`) are
 > driven by the headless / `--command` startup path (Node scripts, `--auto-state` / `--screenshot` /
 > `--dump-*`), not the interactive renderer — so they have **no renderer `ccall` by design**. They are
-> registered in the [Codebase Audit](../architecture/codebase-audit.md) so dead-code sweeps don't flag
+> registered in the [Codebase Audit](../architecture/codebase-audit) so dead-code sweeps don't flag
 > them.
 
 ## The catalogue (79 exports, by category)
 
 | Category | Count | Page | Source |
 |----------|------:|------|--------|
-| State Queries — Inventory & Progress | 9 | [→](state-queries-inventory.md) | `state_queries.c`, `ui_state.c` |
-| State Queries — Rooms & Collision | 15 | [→](state-queries-rooms.md) | `state_queries.c`, `state_queries_grids.c`, `state_queries_rooms.c`, `state_queries_room_exits.c` |
-| State Queries — Navigation Tables | 6 | [→](state-queries-navigation.md) | `state_queries_tables.c` |
-| State Queries — Sprites | 4 | [→](state-queries-sprites.md) | `state_queries_sprites.c`, `state_queries_grids.c` |
-| Cheats & Commands | 21 | [→](cheats-commands.md) | `cheats.c`, `check_triggers.c`, `emscripten_api.c` |
-| Rendering & Settings | 12 | [→](rendering-settings.md) | `emscripten_api.c` |
-| Audio | 3 | [→](audio.md) | `emscripten_api.c` |
-| Save / Load / I-O | 7 | [→](save-load-io.md) | `emscripten_io.c` |
-| Item Overrides | 2 | [→](item-overrides.md) | `item_overrides.c` |
-| **C→JS callbacks** | 14 | [→](callbacks.md) | `haptic_events.c`, `game_hooks.c`, `check_triggers.c`, `item_overrides.c`, `cheats.c` |
+| State Queries — Inventory & Progress | 9 | [→](state-queries-inventory) | `state_queries.c`, `ui_state.c` |
+| State Queries — Rooms & Collision | 15 | [→](state-queries-rooms) | `state_queries.c`, `state_queries_grids.c`, `state_queries_rooms.c`, `state_queries_room_exits.c` |
+| State Queries — Navigation Tables | 6 | [→](state-queries-navigation) | `state_queries_tables.c` |
+| State Queries — Sprites | 4 | [→](state-queries-sprites) | `state_queries_sprites.c`, `state_queries_grids.c` |
+| Cheats & Commands | 21 | [→](cheats-commands) | `cheats.c`, `check_triggers.c`, `emscripten_api.c` |
+| Rendering & Settings | 12 | [→](rendering-settings) | `emscripten_api.c` |
+| Audio | 3 | [→](audio) | `emscripten_api.c` |
+| Save / Load / I-O | 7 | [→](save-load-io) | `emscripten_io.c` |
+| Item Overrides | 2 | [→](item-overrides) | `item_overrides.c` |
+| **C→JS callbacks** | 14 | [→](callbacks) | `haptic_events.c`, `game_hooks.c`, `check_triggers.c`, `item_overrides.c`, `cheats.c` |
 
 ## Conventions used on every page
 

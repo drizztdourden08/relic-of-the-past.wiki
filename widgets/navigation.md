@@ -1,7 +1,7 @@
 <!-- @layer docs @kind doc -->
 # Navigation Widget
 
-The control surface for the [navigation/minimap system](../user-guide/navigation-minimap.md): minimaps,
+The control surface for the [navigation/minimap system](../user-guide/navigation-minimap): minimaps,
 pathfinding, and (dev) editors.
 
 ## Panels
@@ -19,7 +19,7 @@ pathfinding, and (dev) editors.
 ## Behind it
 
 Pulls collision grids, doors, stairs, and navigation tables from the core through the bridge (see the
-[rooms](../hooks/state-queries-rooms.md), [navigation tables](../hooks/state-queries-navigation.md), and
-[sprites](../hooks/state-queries-sprites.md) hooks). Pure logic lives in `shared/game/navigation/` —
-[Architecture → Navigation](../architecture/navigation.md). Overlay state:
+[rooms](../hooks/state-queries-rooms), [navigation tables](../hooks/state-queries-navigation), and
+[sprites](../hooks/state-queries-sprites) hooks). Pure logic lives in `shared/game/navigation/` —
+[Architecture → Navigation](../architecture/navigation). Overlay state:
 `stores/navigation-overlay-store.ts`.

@@ -32,7 +32,7 @@ A visual inspector for the game's sprite system:
 
 ## Input Calibration
 
-A controller diagnostic panel (also documented in [Input & Controllers](input-controllers.md)):
+A controller diagnostic panel (also documented in [Input & Controllers](input-controllers)):
 
 - **Byte inspector** — raw gamepad input values in real-time
 - **Vibration tester** — sends rumble pulses to verify haptics

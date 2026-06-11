@@ -12,6 +12,6 @@ target the live DSP channels; if the SPC player isn't up yet, the value is stash
 | `WasmSetMusicVolume` | `void(int volume)` | Music DSP channel volume (`dsp_setMusicVolume`); pending if player not ready. |
 | `WasmSetSfxVolume` | `void(int volume)` | SFX DSP channel volume (`dsp_setSfxVolume`); pending if player not ready. |
 
-> Volume values are clamped to `[0, 128]`. See [Audio & MSU-1](../user-guide/audio-msu.md) for the
+> Volume values are clamped to `[0, 128]`. See [Audio & MSU-1](../user-guide/audio-msu) for the
 > user-facing controls these back, and note that MSU-1 music streaming is handled in the Electron/JS
 > layer, separate from the SPC DSP volume above.

@@ -34,7 +34,7 @@ shader. All live in `emscripten_api.c`; setters are callable while the game runs
 
 ## Clean frame (edge-glow source)
 
-A HUD-less, sprite-less render of the current frame, used by the [edge-glow](../user-guide/visual-enhancements.md)
+A HUD-less, sprite-less render of the current frame, used by the [edge-glow](../user-guide/visual-enhancements)
 post-processing. Render, then read width/height and the RGBA buffer.
 
 | Function | Signature | Returns |

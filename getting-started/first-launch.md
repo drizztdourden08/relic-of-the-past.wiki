@@ -93,4 +93,4 @@ If you installed via the NSIS installer (Windows), DMG (macOS), AppImage, or .de
 
 If you're using the portable Windows build, you'll need to download new versions manually from the [Releases page](https://github.com/drizztdourden08/relic-of-the-past/releases).
 
-See [Auto-Update](../user-guide/auto-update.md) for more details.
+See [Auto-Update](../user-guide/auto-update) for more details.

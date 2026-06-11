@@ -16,5 +16,5 @@ support. It records *which locations have been checked*, independent of what was
 
 Completed checks are derived from the live progress/room flags through the tracker bridge
 (`WasmGetRoomFlags`, `WasmGetProgressFlags`, `WasmGetLiveRoomFlags`, `WasmGetOverworldFlags`) — see the
-[Inventory & Progress hooks](../hooks/state-queries-inventory.md). The check list and tracker layout
+[Inventory & Progress hooks](../hooks/state-queries-inventory). The check list and tracker layout
 persist per profile.

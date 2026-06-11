@@ -3,7 +3,7 @@
 
 A point-in-time, whole-project review of how the pieces fit together, plus the
 **registry of intentional "looks-unused-but-isn't" surfaces** that automated
-dead-code sweeps must not re-flag. Companion to [Architecture → Overview](overview.md)
+dead-code sweeps must not re-flag. Companion to [Architecture → Overview](overview)
 (zones + invariants); this page is the *health* and *audit-trail* view.
 
 > Last full audit: **2026-06-09**. Re-run the lenses below (boundaries, dead code,
@@ -14,7 +14,7 @@ dead-code sweeps must not re-flag. Companion to [Architecture → Overview](over
 
 | Lens | Status |
 |------|--------|
-| Dependency invariants (8/8, see [overview](overview.md)) | ✅ all hold — zero cross-zone import violations |
+| Dependency invariants (8/8, see [overview](overview)) | ✅ all hold — zero cross-zone import violations |
 | Analyzer gate (`npm run analyze`) | ✅ 0 gating errors, 0 untagged files |
 | Cross-layer communication | ✅ sound & typed (4 channels, below) |
 | Design patterns / abstractions | ✅ clean — no god-modules; DRY gaps closed |
@@ -45,12 +45,12 @@ is the one-screen mental model.
 1. **C ↔ TS (WASM bridge)** — the only TS that talks to the module. A two-tier
    Facade: ~79 `Wasm*` exports funnel through `bridge/wasm-call.ts` primitives.
    C→JS is event-driven (`EM_ASM → window.__on*`, 2 hooks) plus rAF/`setInterval`
-   polling of `HEAPU8`. See [The WASM Bridge](wasm-bridge.md) and the
-   [Game Hooks Reference](../hooks/overview.md).
+   polling of `HEAPU8`. See [The WASM Bridge](wasm-bridge) and the
+   [Game Hooks Reference](../hooks/overview).
 2. **Electron ↔ Renderer (IPC)** — `shared/ipc/` is the single source of truth;
    `window.api`'s type is *derived* from the join maps so signatures are never
    written twice. Each domain exports a `register<Domain>Handlers()`. See
-   [Electron & IPC](electron-ipc.md).
+   [Electron & IPC](electron-ipc).
 3. **Renderer state (Zustand)** — stores in `apps/desktop/src/stores/`, fed by both
    the bridge (game-ui, delivery) and IPC/renderer logic (hud-settings, shadow-editor).
 4. **Shared domain** — `shared/game/` is the pure leaf consumed by both sides.
@@ -89,7 +89,7 @@ is the one-screen mental model.
   write-only devtools handle (the canonical ref is `currentModule`).
 - **C hook** — `player.c`'s inline extra-armor arithmetic extracted into
   `GameHook_ApplyExtraArmor` (`core/game-hooks/cheats.c`); vendored zelda3 now just
-  calls the hook. **Requires a [WASM rebuild](../contributing/building-wasm.md) to
+  calls the hook. **Requires a [WASM rebuild](../contributing/building-wasm) to
   take effect** + a gameplay test of the extra-armor cheat.
 - **Conventions** — `core/zelda3/` declared out-of-scope in `CLAUDE.md` (our
   `GameHook_*` logic excepted); HUD declared a CSS-rule exception (it reproduces the
@@ -110,9 +110,9 @@ Invoked via the headless/automation path (Node scripts like
 
 | Export | Documented in |
 |--------|---------------|
-| `WasmInitHeadless`, `WasmSetInputMode`, `WasmLoadSram` | [Save / Load / I-O](../hooks/save-load-io.md) |
-| `WasmGetFeatures`, `WasmGetPpuRenderFlags` | [Rendering & Settings](../hooks/rendering-settings.md) |
-| `WasmGetRoomCollisionTypeForRoom` | [State Queries — Rooms](../hooks/state-queries-rooms.md) |
+| `WasmInitHeadless`, `WasmSetInputMode`, `WasmLoadSram` | [Save / Load / I-O](../hooks/save-load-io) |
+| `WasmGetFeatures`, `WasmGetPpuRenderFlags` | [Rendering & Settings](../hooks/rendering-settings) |
+| `WasmGetRoomCollisionTypeForRoom` | [State Queries — Rooms](../hooks/state-queries-rooms) |
 
 > Remove these only if the headless/automation path itself is dropped — it isn't.
 
@@ -120,13 +120,13 @@ Invoked via the headless/automation path (Node scripts like
 
 | Surface | Purpose |
 |---------|---------|
-| `lib/game/delivery-api.ts` (`deliverItem`/`deliverCheck`/`deliverNpcCheck`/`deliverCustom`) | Randomizer / networking item delivery (see [Planned Improvements](../project/known-limitations.md)). |
+| `lib/game/delivery-api.ts` (`deliverItem`/`deliverCheck`/`deliverNpcCheck`/`deliverCustom`) | Randomizer / networking item delivery (see [Planned Improvements](../project/known-limitations)). |
 | `shared/game/navigation/flood-fill` → `floodFillWorld` | Multi-screen reachability building block, not yet wired into the live overlay. |
-| `shared/game/navigation/session` → `buildFloodFillSession` | Session assembly for the in-progress navigation system (see [Navigation Architecture](navigation.md)). |
+| `shared/game/navigation/session` → `buildFloodFillSession` | Session assembly for the in-progress navigation system (see [Navigation Architecture](navigation)). |
 
 ## Pending follow-ups
 
 - **Rebuild the WASM core** so the `GameHook_ApplyExtraArmor` extraction takes
   effect; verify the extra-armor cheat in-game.
 - The inline-style / `<box as=…>` lint burn-down is tracked separately (the four UI
-  tiers; see [Design System](../contributing/design-system.md)).
+  tiers; see [Design System](../contributing/design-system)).

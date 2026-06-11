@@ -26,4 +26,4 @@ state lives in `stores/shadow-editor-store.ts`. Runtime loads each screen's heig
 renders the overlay.
 
 > Heavier than the other enhancements — leave it off if you want pixel-pure output. See
-> [Display & Graphics](display-graphics.md) and [Visual Enhancements](visual-enhancements.md).
+> [Display & Graphics](display-graphics) and [Visual Enhancements](visual-enhancements).

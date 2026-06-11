@@ -3,7 +3,7 @@
 
 The Electron **main process** owns everything the renderer can't: the filesystem, native modules
 (HID/USB), windows, protocols, and all ROM/profile/save I/O. The renderer reaches it **only through
-IPC** — never by importing main-process code (an [architecture invariant](overview.md)).
+IPC** — never by importing main-process code (an [architecture invariant](overview)).
 
 ## The boundary
 
@@ -35,7 +35,7 @@ or return type is a compile error in any of the three.
   (`updater`, `shadowCasting`, `screenEditor`) are wired explicitly via `invoke`.
 - Each domain registers its handlers via a `register*()` function, wired in
   `main.ts` through the declarative `IPC_HANDLERS` list (dev-only domains gated there).
-- Adding a channel → [Adding an IPC Channel](../contributing/adding-an-ipc-channel.md)
+- Adding a channel → [Adding an IPC Channel](../contributing/adding-an-ipc-channel)
   (or the `electron` skill).
 
 ## Domains (`apps/desktop/electron/`)
@@ -62,10 +62,10 @@ or return type is a compile error in any of the three.
 
 `node-hid` and `usb` live **only** in the main process (and its workers) — never in `shared/` or the
 renderer. Controller input is read in main and forwarded to the renderer via `onHid*` callbacks; see
-[Input & Controllers](../user-guide/input-controllers.md) and [Haptics](../user-guide/haptics.md).
+[Input & Controllers](../user-guide/input-controllers) and [Haptics](../user-guide/haptics).
 
 ## CLI / automation flags
 
 The main process parses argv for automation: `--no-focus`, `--muted`, `--auto-state=N`,
 `--screenshot=NAME`, `--dump-layers=N` (+`--hover-tile=col,row`), `--dump-nav=N`, `--auto-flood`.
-See [Testing](../contributing/testing.md) and [Developer Tools](../user-guide/developer-tools.md).
+See [Testing](../contributing/testing) and [Developer Tools](../user-guide/developer-tools).

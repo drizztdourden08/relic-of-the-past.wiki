@@ -34,7 +34,7 @@ renderer) to pick up the new module.
 Neither carries a per-function `EXPORTED_FUNCTIONS` list. Every `Wasm*` export is tagged
 `EMSCRIPTEN_KEEPALIVE` in its `.c` file, which both retains *and* exports the symbol — so there is
 nothing to keep in sync between the two builds and no symbol to add when you write a new export (see
-[Adding a WASM Function](adding-a-wasm-function.md)). Forget the `KEEPALIVE` tag and the function
+[Adding a WASM Function](adding-a-wasm-function)). Forget the `KEEPALIVE` tag and the function
 compiles fine but throws at the `ccall` site at runtime.
 
 ## Notes

@@ -13,6 +13,6 @@ Modify game state in real time. Changes take effect immediately in the running g
 Item delivery is gated by `WasmCanReceiveItem` so it never corrupts state, and cheated items don't mark
 checks complete. Values are clamped to safe ranges.
 
-> Full behavior, ranges, and the underlying functions: [Cheats & Commands hooks](../hooks/cheats-commands.md)
-> and the user-guide [Cheats](../user-guide/cheats.md) page. Bridge: `lib/game/cheats.ts`,
+> Full behavior, ranges, and the underlying functions: [Cheats & Commands hooks](../hooks/cheats-commands)
+> and the user-guide [Cheats](../user-guide/cheats) page. Bridge: `lib/game/cheats.ts`,
 > `lib/game/delivery-queue.ts`.

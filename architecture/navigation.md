@@ -3,14 +3,14 @@
 
 The pathfinding/minimap system computes where Link can reach and how screens/rooms connect. The pure
 logic lives in `shared/game/navigation/` (no React/Node — it runs in a plain test process); the
-renderer draws the overlay; the [game hooks](../hooks/state-queries-rooms.md) feed it collision data.
+renderer draws the overlay; the [game hooks](../hooks/state-queries-rooms) feed it collision data.
 
 > This is an **active area of work**. Design notes: `shared/game/navigation/plan/PLAN.md` and
-> `REFACTOR-PLAN.md`. User-facing behavior: [Navigation & Minimap](../user-guide/navigation-minimap.md).
+> `REFACTOR-PLAN.md`. User-facing behavior: [Navigation & Minimap](../user-guide/navigation-minimap).
 >
 > **Not-yet-wired building blocks.** `floodFillWorld` (`flood-fill/`) and
 > `buildFloodFillSession` (`session/`) are intentional WIP with no live caller yet —
-> registered in [Codebase Audit](codebase-audit.md) so dead-code sweeps skip them.
+> registered in [Codebase Audit](codebase-audit) so dead-code sweeps skip them.
 
 ## Data sources
 
@@ -43,10 +43,10 @@ Collision grids and room geometry come from the WASM core on demand:
 | Path | Role |
 |------|------|
 | `ui/.../GameLayer/sub-components/navigation-overlay/` | Canvas overlay: draws reachability, connections, entrances, fall zones, path, Link debug; tile inspector tooltips; `pathfinding/` (A* 2×2, layer helpers). |
-| `ui/domains/widgets/navigation/` | The [Navigation widget](../user-guide/navigation-minimap.md): minimaps, flood controls, connection/screen editors, the Dataset status panel. |
+| `ui/domains/widgets/navigation/` | The [Navigation widget](../user-guide/navigation-minimap): minimaps, flood controls, connection/screen editors, the Dataset status panel. |
 | `stores/navigation-overlay-store.ts` | Overlay visibility, flood results, connections, locked target tile. |
 
 ## Offline tooling
 
 `scripts/analyze-navigation.ts` plus the `--dump-nav=N` flag export navigation data for a save state
-(`debug-output/dump-nav.json`) so the analysis can run headless. See [Developer Tools](../user-guide/developer-tools.md).
+(`debug-output/dump-nav.json`) so the analysis can run headless. See [Developer Tools](../user-guide/developer-tools).

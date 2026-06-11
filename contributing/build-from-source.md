@@ -8,7 +8,7 @@
 - **Emscripten SDK** (Windows; repo expects it at `E:\GameProjects\emsdk` or `$EMSDK`). The WASM core
   is **gitignored, not committed** — `npm run dev` / `npm run build` **auto-build it** on first run (and
   whenever C under `core/` changes) via the `ensure-wasm` pre-step. See
-  [Building the WASM Core](building-wasm.md).
+  [Building the WASM Core](building-wasm).
 
 ## Run & build
 
@@ -44,8 +44,8 @@ files each turn (`analyze:ci`). Run the `coding-standards` skill's checkup after
 
 The app needs a user-provided ROM and asset blob (`assets/*.sfc`, `assets/assets.dat`) — gitignored,
 never committed (same for `test-roms/` and `saves/`). On first launch, import your ROM and the app
-extracts what it needs locally. See [Quick Start](../getting-started/quick-start.md) and
-[Importing a ROM](../getting-started/importing-a-rom.md).
+extracts what it needs locally. See [Quick Start](../getting-started/quick-start) and
+[Importing a ROM](../getting-started/importing-a-rom).
 
 ## Repo orientation
 
@@ -54,9 +54,9 @@ extracts what it needs locally. See [Quick Start](../getting-started/quick-start
 | `core/zelda3/` | Vendored C decompilation (treat as upstream). |
 | `core/game-hooks/` · `core/wasm-build/` | Our C hook layer + Emscripten build. |
 | `apps/desktop/src/` | React renderer (`lib/game/` is the bridge; `stores/`, `ui/`). |
-| `apps/desktop/electron/` | Main process + preload ([Electron & IPC](../architecture/electron-ipc.md)). |
-| `shared/` | Pure code shared by renderer + electron ([asset-extraction](../architecture/asset-extraction.md), [navigation](../architecture/navigation.md), types). |
+| `apps/desktop/electron/` | Main process + preload ([Electron & IPC](../architecture/electron-ipc)). |
+| `shared/` | Pure code shared by renderer + electron ([asset-extraction](../architecture/asset-extraction), [navigation](../architecture/navigation), types). |
 | `tests/` · `scripts/` · `docs/` | Tests, build helpers, documentation. |
 
 Path aliases: `@shared/*` → `shared/`, `@app/*` → `apps/desktop/src/`. See the
-[Architecture overview](../architecture/overview.md) for zones and dependency invariants.
+[Architecture overview](../architecture/overview) for zones and dependency invariants.

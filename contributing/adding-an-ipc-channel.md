@@ -4,7 +4,7 @@
 The renderer reaches the main process **only** through IPC. Every channel is typed
 end-to-end against a single contract in `shared/ipc/`, so the compiler — not
 convention — keeps the three sites (handler, preload, renderer) in sync. See
-[Electron & IPC](../architecture/electron-ipc.md) for the architecture.
+[Electron & IPC](../architecture/electron-ipc) for the architecture.
 
 > **Golden rule:** never call `ipcMain` / `ipcRenderer` / `webContents.send`
 > directly. Use the typed wrappers in `electron/lib/ipc/`. Those two files are the

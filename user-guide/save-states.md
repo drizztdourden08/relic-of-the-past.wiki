@@ -2,7 +2,7 @@
 # Save States (F1–F8)
 
 Save states are full machine-state snapshots — separate from the in-game battery save ([Save
-System](save-system.md)). They let you checkpoint anywhere and jump back instantly.
+System](save-system)). They let you checkpoint anywhere and jump back instantly.
 
 ## Slots
 
@@ -28,4 +28,4 @@ left off. Configure under the profile's settings.
 
 The overlay drives the bridge primitives `WasmSaveState(slot)` / `WasmLoadState(slot)`; the Electron
 layer persists the slot blob and screenshot to the profile's directory. See
-[Save / Load / I-O](../hooks/save-load-io.md).
+[Save / Load / I-O](../hooks/save-load-io).

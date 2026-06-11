@@ -21,5 +21,5 @@ open menu, not already mid-receipt). Cheated items play the normal receipt anima
 any check complete.
 
 > Values are clamped to safe ranges (e.g. item id 0–75, hearts 1–20, rupees ≤ 999). Full behavior and
-> ranges: [Cheats & Commands](../hooks/cheats-commands.md). Widget specifics:
-> [Cheats widget](../widgets/cheats.md).
+> ranges: [Cheats & Commands](../hooks/cheats-commands). Widget specifics:
+> [Cheats widget](../widgets/cheats).

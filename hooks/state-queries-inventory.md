@@ -2,7 +2,7 @@
 # State Queries — Inventory & Progress
 
 Read-only snapshots of Link's items, vitals, dungeon progress, and the full UI state. All return a
-pointer into `HEAPU8` (read the documented bytes immediately). See [Overview](overview.md) for the
+pointer into `HEAPU8` (read the documented bytes immediately). See [Overview](overview) for the
 buffer convention.
 
 **Sources:** `core/game-hooks/state_queries.c`, `core/game-hooks/ui_state.c`
