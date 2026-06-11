@@ -29,5 +29,5 @@ see how `lib/input/` composes it before calling `WasmSetInput`.
 | `WasmLoadSram` | `void(void)` | `ZeldaReadSram` — load the persistent battery save. |
 
 > Save states (full machine snapshots) are distinct from SRAM (the in-game battery save). See
-> [Save States](User-Guide-Save-States) for how the app wires slots, screenshots, and auto-save
+> [Save States](Save-States) for how the app wires slots, screenshots, and auto-save
 > on top of these primitives.

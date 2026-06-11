@@ -24,7 +24,7 @@ Extract translations from a ROM, a file, or a URL and manage language packs such
 The selected language drives in-game dialogue.
 
 ### MSU (music)
-Import [MSU-1](User-Guide-Audio-MSU) music packs from a file or URL, browse the track listing, check file count
+Import [MSU-1](Audio-and-MSU) music packs from a file or URL, browse the track listing, check file count
 and size, and delete packs. Attach a pack to a profile to replace the SPC soundtrack.
 
 ## Where it lives

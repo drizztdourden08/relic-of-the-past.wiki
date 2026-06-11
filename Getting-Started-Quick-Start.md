@@ -29,12 +29,12 @@ Hit **Play**. The game runs right in the app window.
 |--------|-----|
 | Reveal the title bar | hover the top edge; it auto-hides while you play |
 | Open the menu | the hamburger icon, or `Escape` |
-| Quick save | hold the save button (Select by default) — see [Save States](User-Guide-Save-States) |
+| Quick save | hold the save button (Select by default) — see [Save States](Save-States) |
 | Mute | the speaker icon in the title bar |
 | Open a widget | menu → Widgets — see the [overview](Widgets-Overview) |
 
 ## Next steps
 
-- Tune [Display & Graphics](User-Guide-Display-Graphics), the [HUD](User-Guide-HUD), and [Audio & MSU-1](User-Guide-Audio-MSU).
-- Set up your controller: [Input & Controllers](User-Guide-Input-Controllers) and [Calibration](User-Guide-Controller-Calibration).
+- Tune [Display & Graphics](Display-Settings), the [HUD](HUD-Settings), and [Audio & MSU-1](Audio-and-MSU).
+- Set up your controller: [Input & Controllers](Controls) and [Calibration](User-Guide-Controller-Calibration).
 - The full walkthrough: [Profiles & First Launch](Getting-Started-First-Launch).

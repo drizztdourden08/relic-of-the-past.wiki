@@ -20,7 +20,7 @@ drop). `method` distinguishes receipt styles. Drives the inventory/checks tracke
 ### `window.__onHapticEvent(type, param)`
 Fired by the eight haptic hooks in `haptic_events.c`. `type` is the event enum below; `param` carries
 intensity data (damage, item id, swing type) or `0`. The renderer maps these to controller
-rumble — see [Haptics](User-Guide-Haptics). `type` has to match `HapticEventType` in the JS
+rumble — see [Haptics](Haptics). `type` has to match `HapticEventType` in the JS
 `haptics` module.
 
 | `type` | Hook | `param` |

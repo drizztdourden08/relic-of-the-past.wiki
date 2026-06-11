@@ -8,33 +8,37 @@
 - [Importing a ROM](Getting-Started-Importing-A-ROM)
 - [First Launch](Getting-Started-First-Launch)
 
-**User Guide**
+**Home**
 
-- [Profiles](User-Guide-Profiles)
-- [Save States](User-Guide-Save-States)
-- [Display & Graphics](User-Guide-Display-Graphics)
-  - [Visual Enhancements](User-Guide-Visual-Enhancements)
-  - [Shadow Casting](User-Guide-Shadow-Casting)
-- [Audio & MSU](User-Guide-Audio-MSU)
-- [HUD](User-Guide-HUD)
-- [Controls](User-Guide-Input-Controllers)
-  - [Controller Calibration](User-Guide-Controller-Calibration)
-- [Haptics](User-Guide-Haptics)
+- [The Home Screen](The-Home-Screen)
+- [Save States](Save-States)
 - [Keyboard Shortcuts](User-Guide-Keyboard-Shortcuts)
-- [Navigation & Minimap](User-Guide-Navigation-Minimap)
+
+**Settings**
+
+- [Display](Display-Settings)
+- [Visual Enhancements](Visual-Enhancements)
+- [Shadow Casting](User-Guide-Shadow-Casting)
+- [Audio & MSU](Audio-and-MSU)
+- [Gameplay](Gameplay-Settings)
+- [HUD](HUD-Settings)
+- [Controls](Controls)
+- [Controller Calibration](User-Guide-Controller-Calibration)
+- [Haptics](Haptics)
 
 **Data Manager**
 
 - [Overview](User-Guide-Data-Manager)
 - [Profiles](User-Guide-Profiles)
 - [ROMs & Assets](Getting-Started-Importing-A-ROM)
-- [MSU Audio](User-Guide-Audio-MSU)
+- [MSU Audio](Audio-and-MSU)
 - [Sprites](User-Guide-Sprite-Tools)
 
 **Advanced**
 
 - [Developer Tools](User-Guide-Developer-Tools)
 - [Sprite Tools](User-Guide-Sprite-Tools)
+- [Navigation & Minimap](User-Guide-Navigation-Minimap)
 - [Auto-Update](User-Guide-Auto-Update)
 
 **Widgets**

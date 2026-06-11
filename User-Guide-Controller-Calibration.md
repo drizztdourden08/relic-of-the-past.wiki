@@ -3,7 +3,7 @@
 
 The **Input Calibration** view, reached from Menu → controller diagnostics or the input-tester page,
 detects your controller and tunes its analog inputs. It pairs with
-[Input & Controllers](User-Guide-Input-Controllers) for button mapping and [Haptics](User-Guide-Haptics) for rumble.
+[Input & Controllers](Controls) for button mapping and [Haptics](Haptics) for rumble.
 
 ## What you can calibrate
 
@@ -24,4 +24,4 @@ detects your controller and tunes its analog inputs. It pairs with
   `readTriggerCalibration`/`writeTriggerCalibration`), so a controller stays calibrated across profiles.
 
 Button bindings, meaning which controller button maps to which SNES or app action, are saved
-separately as per-profile input profiles. See [Input & Controllers](User-Guide-Input-Controllers).
+separately as per-profile input profiles. See [Input & Controllers](Controls).

@@ -1,13 +1,13 @@
 <!-- @layer docs @kind doc -->
 # Keyboard Shortcuts
 
-Beyond the gameplay controls (which you remap under [Input & Controllers](User-Guide-Input-Controllers)), the
+Beyond the gameplay controls (which you remap under [Input & Controllers](Controls)), the
 app has a handful of global shortcuts handled by the renderer's `useKeyboardShortcuts` hook.
 
 | Shortcut | Action |
 |----------|--------|
 | `Esc` | Open/close the menu |
-| `F1`–`F8` | Quick-access [save-state](User-Guide-Save-States) slots 0–7 |
+| `F1`–`F8` | Quick-access [save-state](Save-States) slots 0–7 |
 | Widget toggles | Show/hide widgets (inventory, checks, cheats, logs, …) — see the title bar for current bindings |
 | Game controls | Pause / stop / reset the running game |
 | Profile switching | Jump between profiles |
