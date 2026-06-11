@@ -15,12 +15,12 @@ to WebAssembly) in a React UI inside Electron.
 
 | If you want to… | Start here |
 |-----------------|------------|
-| **Play** — install and get running fast | [Quick Start](getting-started-quick-start) · [Installation](getting-started-installation) |
-| **Learn a feature** — saves, controllers, HUD, MSU, cheats… | [User Guide](user-guide-profiles) |
-| **Understand the floating panels** | [Widgets](widgets-overview) |
-| **Understand how it's built** | [Architecture](architecture-overview) |
-| **Read/drive the running game from JS** | [Game Hooks Reference](hooks-overview) |
-| **Contribute code** | [Contributing Guide](contributing-index) |
+| **Play** — install and get running fast | [Quick Start](Getting-Started-Quick-Start) · [Installation](Getting-Started-Installation) |
+| **Learn a feature** — saves, controllers, HUD, MSU, cheats… | [User Guide](User-Guide-Profiles) |
+| **Understand the floating panels** | [Widgets](Widgets-Overview) |
+| **Understand how it's built** | [Architecture](Architecture-Overview) |
+| **Read/drive the running game from JS** | [Game Hooks Reference](Hooks-Overview) |
+| **Contribute code** | [Contributing Guide](Contributing-Index) |
 
 ## The three layers in one picture
 
@@ -32,15 +32,14 @@ flowchart LR
 
 - **C / WASM core** (`core/`) — the vendored decompilation plus *our* hook layer (`game-hooks/`)
   that exposes ~79 `Wasm*` functions and fires `GameHook_*` callbacks. See
-  [The WASM Bridge](architecture-wasm-bridge).
+  [The WASM Bridge](Architecture-WASM-Bridge).
 - **Bridge** (`apps/desktop/src/lib/game/`) — the only TypeScript that talks to the WASM module.
 - **TS app** — the Electron main process (ROMs, profiles, saves, HID) and the React renderer
   (UI, HUD, widgets, navigation overlay).
 
 ## Status
 
-Pre-release / beta — actively developed, expect rough edges. See
-[Known Limitations](project-known-limitations) and the [Release Notes](releases-index).
+Pre-release and in active development, so expect rough edges.
 
 ---
 
