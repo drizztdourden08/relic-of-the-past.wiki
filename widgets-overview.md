@@ -1,22 +1,21 @@
 <!-- @layer docs @kind doc -->
 # Widgets — Overview
 
-Widgets are overlay panels that provide information and tools while you play. Open them from the title
-bar or Menu → **Widgets**; multiple can be open at once.
+Widgets are overlay panels that show information and tools while you play. Open them from the title
+bar or Menu → **Widgets**, and you can have several open at once.
 
 ## Layout
 
-- **Dock** to any screen edge, or **float** freely.
-- **Resize** by dragging edges; adjust **opacity** to see the game underneath.
-- Layout (position, size, dock state, opacity) is **saved and restored** between sessions, managed by
-  the `WidgetManager`.
+- Dock a widget to any screen edge, or let it float freely.
+- Drag the edges to resize, and adjust opacity to see the game underneath.
+- The `WidgetManager` remembers each widget's position, size, dock state, and opacity between sessions.
 
 ## The widgets
 
 | Widget | Purpose |
 |--------|---------|
 | [Inventory](widgets-inventory) | Live grid of the items Link currently owns. |
-| [Checks](widgets-checks) | Tracker for every collectible check — status, grouping, filtering, search. |
+| [Checks](widgets-checks) | Tracker for every collectible check, with status, grouping, filtering, and search. |
 | [Cheats](widgets-cheats) | Give items and edit stats/combat/bottles in real time. |
 | [Navigation](widgets-navigation) | Minimaps, flood-fill pathfinding, connection/screen editors, dataset status. |
 | [Debug](widgets-debug) | Live read-out of game state (mode, HUD, inventory, dungeon progress…). |
