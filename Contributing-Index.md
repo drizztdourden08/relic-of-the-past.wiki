@@ -31,6 +31,7 @@ is the short version GitHub surfaces, and points here.
 | Architecture / where code goes | [Architecture overview](Architecture-Overview) |
 | UI components | [Design System](Contributing-Design-System), [Design Language](Contributing-Design-Language) |
 | Anything user-visible | run the app and verify — [Testing](Contributing-Testing) |
+| Linux / Android targets | [Testing on a Linux VM & Android emulator](Contributing-Testing-Linux-And-Android) |
 
 ## Before you open a PR
 
