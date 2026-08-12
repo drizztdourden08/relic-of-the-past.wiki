@@ -15,6 +15,7 @@ reads well both when browsing the repo and on the Wiki tab.
 | [Architecture](Architecture-Overview) | Zones & invariants, the WASM bridge, asset extraction, navigation, Electron/IPC |
 | [Game Hooks Reference](Hooks-Overview) | Every `Wasm*` export and `GameHook_*` callback crossing the C↔JS boundary |
 | [Contributing](Contributing-Index) | Build from source, WASM build, coding standards, testing, design system |
+| [Legal](Legal-Third-Party-Notices) | Third-party licenses bundled with the app |
 
 The full navigation menu is [`_Sidebar.md`](_Sidebar) (rendered as the Wiki sidebar).
 
