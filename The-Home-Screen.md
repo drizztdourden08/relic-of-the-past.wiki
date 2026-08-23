@@ -41,4 +41,4 @@ A record of the profile's play sessions, with how long each ran and when.
 
 ## Settings
 
-The rest of the profile page is its settings, grouped into tabs: [Display](Display-Settings), [Visual Enhancements](Visual-Enhancements), [Audio & MSU](Audio-and-MSU), [Gameplay](Gameplay-Settings), [HUD](HUD-Settings), [Controls](Controls), and [Haptics](Haptics). Every setting is saved with the profile.
+The rest of the profile page is its settings, grouped into tabs: [Display](Display-Settings), [Visual Enhancements](Visual-Enhancements), [Audio & MSU](Audio-and-Music-Packs), [Gameplay](Gameplay-Settings), [HUD](HUD-Settings), [Controls](Controls), and [Haptics](Haptics). Every setting is saved with the profile.

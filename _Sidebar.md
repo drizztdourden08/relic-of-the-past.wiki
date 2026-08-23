@@ -19,7 +19,7 @@
 - [Display](Display-Settings)
 - [Visual Enhancements](Visual-Enhancements)
 - [Shadow Casting](User-Guide-Shadow-Casting)
-- [Audio & MSU](Audio-and-MSU)
+- [Audio & MSU](Audio-and-Music-Packs)
 - [Gameplay](Gameplay-Settings)
 - [HUD](HUD-Settings)
 - [Controls](Controls)
@@ -31,7 +31,7 @@
 - [Overview](User-Guide-Data-Manager)
 - [Profiles](User-Guide-Profiles)
 - [ROMs & Assets](Getting-Started-Importing-A-ROM)
-- [MSU Audio](Audio-and-MSU)
+- [MSU Audio](Audio-and-Music-Packs)
 - [Sprites](User-Guide-Sprite-Tools)
 
 **Advanced**

@@ -35,6 +35,6 @@ Hit **Play**. The game runs right in the app window.
 
 ## Next steps
 
-- Tune [Display & Graphics](Display-Settings), the [HUD](HUD-Settings), and [Audio & MSU-1](Audio-and-MSU).
+- Tune [Display & Graphics](Display-Settings), the [HUD](HUD-Settings), and [Audio & MSU-1](Audio-and-Music-Packs).
 - Set up your controller: [Input & Controllers](Controls) and [Calibration](User-Guide-Controller-Calibration).
 - The full walkthrough: [Profiles & First Launch](Getting-Started-First-Launch).
