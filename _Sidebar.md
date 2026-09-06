@@ -84,7 +84,6 @@
 - [Testing](Contributing-Testing)
 - [Design System](Contributing-Design-System)
 - [Design Language](Contributing-Design-Language)
-- [Copyright / Media Gate](Contributing-Copyright-Gate)
 
 **Legal**
 
