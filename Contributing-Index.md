@@ -12,16 +12,16 @@ is the short version GitHub surfaces, and points here.
 
 ## Start here
 
-1. [Build from Source](Contributing-Build-From-Source) — Node ≥ 24, `npm install`, `npm run dev`. The WASM
+1. [Build from Source](Contributing-Build-From-Source) needs Node ≥ 24, `npm install`, `npm run dev`. The WASM
    core is committed prebuilt, so you don't need Emscripten for normal work.
-2. [Coding Standards](Contributing-Coding-Standards) — ≤200 lines/file, arrow functions, exports at end,
+2. [Coding Standards](Contributing-Coding-Standards) sets ≤200 lines/file, arrow functions, exports at end,
    one-thing-per-file, deep folders. ESLint and hooks enforce all of it.
-3. File Tagging & Analysis — every file carries `@layer`/`@kind`; `npm run analyze`
+3. Under File Tagging & Analysis, every file carries `@layer`/`@kind`, and `npm run analyze`
    gates changed files. New file → `npm run analyze:tag`.
-4. Plan Format — every implementation plan names its design pattern(s), shows a
+4. Under Plan Format, every implementation plan names its design pattern(s), shows a
    CRUD filetree, the data model in TS, and a flow diagram.
 
-## When your change touches…
+## When your change touches
 
 | Area | Read |
 |------|------|
@@ -30,7 +30,7 @@ is the short version GitHub surfaces, and points here.
 | Renderer ↔ main (Electron IPC) | [Adding an IPC Channel](Contributing-Adding-An-IPC-Channel), [Electron & IPC](Architecture-Electron-IPC) |
 | Architecture / where code goes | [Architecture overview](Architecture-Overview) |
 | UI components | [Design System](Contributing-Design-System), [Design Language](Contributing-Design-Language) |
-| Anything user-visible | run the app and verify — [Testing](Contributing-Testing) |
+| Anything user-visible | run the app and verify; see [Testing](Contributing-Testing) |
 | Linux / Android targets | [Testing on a Linux VM & Android emulator](Contributing-Testing-Linux-And-Android) |
 
 ## Before you open a PR
@@ -39,7 +39,7 @@ is the short version GitHub surfaces, and points here.
 npm run ci    # tsc + eslint + repo analysis
 ```
 
-- [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `docs:`…), scoped where helpful.
+- [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `docs:`, and so on), scoped where helpful.
 - Branch from `master`, keep PRs small and focused, and fill out the PR template.
 - Update docs in [`docs/`](README) when behavior changes. They're the source of truth and sync to the Wiki.
-- For security-sensitive reports, use private disclosure rather than opening a public issue.
+- For security-sensitive reports, use private disclosure, not a public issue.

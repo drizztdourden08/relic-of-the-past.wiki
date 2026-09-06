@@ -62,10 +62,10 @@
 **Game Hooks Reference**
 
 - [Overview](Hooks-Overview)
-- [State Queries — Inventory](Hooks-State-Queries-Inventory)
-- [State Queries — Rooms & Collision](Hooks-State-Queries-Rooms)
-- [State Queries — Navigation Tables](Hooks-State-Queries-Navigation)
-- [State Queries — Sprites](Hooks-State-Queries-Sprites)
+- [State Queries for Inventory](Hooks-State-Queries-Inventory)
+- [State Queries for Rooms & Collision](Hooks-State-Queries-Rooms)
+- [State Queries for Navigation Tables](Hooks-State-Queries-Navigation)
+- [State Queries for Sprites](Hooks-State-Queries-Sprites)
 - [Cheats & Commands](Hooks-Cheats-Commands)
 - [Rendering & Settings](Hooks-Rendering-Settings)
 - [Audio](Hooks-Audio)
