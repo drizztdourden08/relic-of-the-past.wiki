@@ -31,6 +31,7 @@ is the short version GitHub surfaces, and points here.
 | UI components | [Design System](Contributing-Design-System), [Design Language](Contributing-Design-Language) |
 | Anything user-visible | run the app and verify; see [Testing](Contributing-Testing) |
 | Linux / Android targets | [Testing on a Linux VM & Android emulator](Contributing-Testing-Linux-And-Android) |
+| Sharing files or bug reports with other contributors | [The Sanctuary](Contributing-Sanctuary) |
 
 ## Before you open a PR
 
