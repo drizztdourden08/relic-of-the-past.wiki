@@ -2,7 +2,7 @@
 # Widgets Overview
 
 Widgets are overlay panels that show information and tools while you play. Open them from the title
-bar or Menu → **Widgets**, and you can have several open at once.
+bar or from **Widgets** in the Menu, and you can have several open at once.
 
 ## Layout
 
@@ -22,4 +22,4 @@ bar or Menu → **Widgets**, and you can have several open at once.
 | [Logs](Widgets-Logs) | Real-time app/game/input log viewer. |
 
 > Widget data comes from the running game through the bridge ([game hooks](Hooks-Overview)) and
-> the Zustand stores in `apps/web/src/stores/`.
+> the Zustand stores in `apps/desktop/src/stores/`.

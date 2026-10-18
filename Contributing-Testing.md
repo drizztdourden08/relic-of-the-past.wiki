@@ -6,12 +6,12 @@
 Logic is covered by Vitest. Run the file you're working on, not the whole suite:
 
 ```bash
-npx vitest run tests/<file>
+pnpm exec vitest run apps/desktop/tests/<file>
 ```
 
-Tests live under `tests/`.
+Tests live in the package they test, under `packages/<name>/tests/`. Tests that drive the app, or several packages at once, live under `apps/desktop/tests/`, and the tests of a repo tool under `tooling/<tool>/tests/`. The save-state fixtures stay in `tests/fixtures/`.
 
-Vitest tests are **throwaway by default**, the same rule as Playwright specs below: write it, run it, delete it once it's done its job. A test becomes permanent only when the maintainer asks for it, and a permanent one carries a `.keep.test.ts` suffix instead of `.test.ts`, no matter where it lives under `tests/` (Vitest tests aren't segregated into a scratch vs. permanent folder the way Playwright specs are, since they're organized by subject, not by lifespan). `.gitignore` enforces the default: `tests/**/*.test.ts` is ignored, `tests/**/*.keep.test.ts` is excepted, so an un-kept test naturally never reaches a commit.
+Vitest tests are **throwaway by default**, the same rule as Playwright specs below: write it, run it, delete it once it's done its job. A test becomes permanent only when the maintainer asks for it, and a permanent one carries a `.keep.test.ts` suffix instead of `.test.ts`, no matter which `tests/` folder it lives in (Vitest tests aren't segregated into a scratch vs. permanent folder the way Playwright specs are, since they're organized by subject, not by lifespan). `.gitignore` enforces the default: `*.test.ts` under each of those `tests/` folders is ignored, `*.keep.test.ts` is excepted, so an un-kept test naturally never reaches a commit.
 
 Don't add the `.keep` suffix, or rename an existing test to add it, on your own initiative. If a throwaway looks worth keeping, say so and ask.
 
@@ -21,12 +21,12 @@ Don't add the `.keep` suffix, or rename an existing test to add it, on your own 
 
 ## Checking the running app
 
-The app can drive itself from the command line, which is usually quicker than a browser test for confirming a change. Build first with `npm run build`, make sure a profile and the save slots you reference exist, then run the built app with a flag:
+The app can drive itself from the command line, which is usually quicker than a browser test for confirming a change. Build first with `pnpm run build`, make sure a profile and the save slots you reference exist, then run the built app with a flag:
 
 | Flag | What it does |
 |------|--------------|
 | `--auto-state=N` | start with the active profile and load save-state slot N |
-| `--screenshot=NAME` | capture the window to `tests/screenshots/NAME.png` |
+| `--screenshot=NAME` | capture the window to `Data/screenshots/NAME.png` in the app's user-data folder |
 | `--dump-layers=N` | write the collision grid for slot N to `debug-output/dump-layers.json` |
 | `--dump-nav=N` | write the navigation state for slot N to `debug-output/dump-nav.json` |
 | `--muted` | mute audio |
@@ -36,12 +36,12 @@ The app can drive itself from the command line, which is usually quicker than a 
 For example:
 
 ```bash
-npx electron dist/electron/main.js --no-focus --muted --instance=big-key --auto-state=test-jail-cell --screenshot=snapshot
+pnpm exec electron apps/desktop/dist/electron/main.js --no-focus --muted --instance=big-key --auto-state=test-jail-cell --screenshot=snapshot
 ```
 
 The JSON dumps are the most reliable way to check navigation and collision behavior, so read those instead of squinting at a screenshot.
 
-Launch test runs with `--no-focus --muted` so the window doesn't grab focus while you work. For a quick dev-server boot check, use `npm run dev -- -- --no-focus --muted`.
+Launch test runs with `--no-focus --muted` so the window doesn't grab focus while you work. For a quick dev-server boot check, use `pnpm run dev -- --no-focus --muted`.
 
 ### Mandatory: an automated launch always names its own profile
 
@@ -51,7 +51,7 @@ Launch test runs with `--no-focus --muted` so the window doesn't grab focus whil
 > relied on for their own testing, so an automated run must leave them exactly as it found
 > them.
 
-An `--instance=NAME` launch gets its own profile (created by `npm run wt -- new NAME`,
+An `--instance=NAME` launch gets its own profile (created by `rotp worktree create NAME`,
 pre-loaded with a copy of the named save states) and identifies itself on screen and on the
 taskbar, so it is never mistaken for the real app. See
 [parallel-worktrees.md](Contributing-Parallel-Worktrees).
@@ -62,7 +62,7 @@ shares:
 
 | Shared file | What it controls | On an automated launch |
 |---|---|---|
-| `Data/app.json` → `lastProfileId` | which profile opens by default | never written |
+| `lastProfileId` in `Data/app.json` | which profile opens by default | never written |
 | `Data/config/window-state.json` | window size, position, maximized/fullscreen | never written |
 
 So forgetting `--instance` cannot repoint the default profile or move the window. It
@@ -72,7 +72,7 @@ to prevent. Pass the flag.
 ### `--instance` sandboxes profile data, not app-wide tool state
 
 `--instance` selects a game **profile** (`app.getPath('userData')` is one fixed directory
-regardless of the flag, as `apps/desktop/electron/lib/paths.ts` shows), so anything that isn't
+regardless of the flag, as `initPaths` in `@drizztdourden08/brock-electron` shows), so anything that isn't
 stored inside `Data/profiles/<id>/` is shared across every instance, named or not. Besides
 the two enforced-read-only files above, five files sit directly under `Data/` and are
 **global by design:** they're tool/UI preferences, not gameplay state, so
@@ -83,8 +83,7 @@ they don't belong per-profile any more than a window's size would:
 | `Data/ui-views.json` | Data Inspector view-state: per-collection columns, sort, filters |
 | `Data/nav-review.json` | navigation-baseline review progress |
 | `Data/connection-review.json` | connection-review progress |
-| `Data/sprite-review.json` | sprite-review progress (superseded by `Data/review/<kind>.json` below) |
-| `Data/review/<kind>.json` | Data Inspector review layer: status/note/timestamps per collection (screen, connection, check, ...) |
+| `Data/sprite-review.json` | sprite-review progress |
 | `Data/stick-calibration.json` | controller stick calibration (hardware, not a save) |
 
 Unlike the two files the app refuses to write, these are meant to be written, and normal use
@@ -100,6 +99,6 @@ UI, or stop short of the save-triggering interaction.
 
 Playwright specs are **throwaway by default**. The app changes quickly and specs go stale within days, so a one-off check belongs in `tests/scratch/` (gitignored): write it, run it, delete it.
 
-A spec becomes permanent only when the maintainer asks for it. Those live in `tests/e2e/` with a `.keep.spec.ts` suffix and are documented in that folder's README, which records what each one guards against. Don't add one, or move a spec there, on your own initiative. If a throwaway looks worth keeping, say so and ask.
+A spec becomes permanent only when the maintainer asks for it. Those live in `apps/desktop/tests/e2e/` with a `.keep.spec.ts` suffix and are documented in that folder's README, which records what each one guards against. Don't add one, or move a spec there, on your own initiative. If a throwaway looks worth keeping, say so and ask.
 
-A few files make up the test harness and shouldn't be changed casually: `apps/desktop/electron/test/ipc-handlers.ts` and `apps/web/src/App/behavior/useAutoTest.ts`. If you think one needs to change, check with the maintainer first.
+A few files make up the test harness and shouldn't be changed casually: `apps/desktop/electron/handlers/test-handlers.ts` and `apps/desktop/src/views/GameSession/behavior/useAutoTest.ts`. If you think one needs to change, check with the maintainer first.

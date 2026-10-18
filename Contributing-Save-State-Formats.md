@@ -21,7 +21,7 @@ would not.
 
 `core/wasm-build/layout-probe.mjs` computes it. It compiles `state-layout-probe.c` with the
 same compiler and headers the real build uses, runs it, and writes
-`shared/game/save-state/current-format.generated.ts`.
+`packages/game-core/src/save-state/current-format.constants.ts`.
 
 The probe records region lengths through a callback that never reads the data pointer, so it
 works against zeroed structs: no ROM, no assets, no booted game. That is what lets it run on
@@ -30,7 +30,7 @@ a release runner.
 It runs automatically at the end of every WASM build, so any path that rebuilds the core
 refreshes the id.
 
-The generated file is **committed**. `npm run ci` does not build wasm, so a gitignored module
+The generated file is **committed**. `pnpm run ci` does not build wasm, so a gitignored module
 would break typecheck on a fresh clone. Committing it also means a layout change shows up as a
 one-line diff in review instead of a surprise during a release.
 
@@ -38,12 +38,12 @@ one-line diff in review instead of a surprise during a release.
 
 You will find out on your own: the next build regenerates the id, and the diff appears.
 
-1. **Add a row** to `KNOWN_FORMATS` in `shared/game/save-state/formats.ts` with the new id,
+1. **Add a row** to `KNOWN_FORMATS` in `packages/game-core/src/save-state/formats.ts` with the new id,
    the version about to ship, and one sentence saying what moved.
 2. That is all. The release publishes the id as an asset, and every older build in the field
    picks it up on its next update check.
 
-If you skip step 1, `npm run state-format` fails and so does the release. The gate is not
+If you skip step 1, `pnpm run state-format` fails and so does the release. The gate is not
 asking you to predict the id, since it already has it. It is refusing to publish a change nobody
 described.
 
@@ -81,7 +81,7 @@ holding the app version, the format id, and a timestamp. The core reads header-d
 and never reads to EOF, so the trailer is invisible to it; loading strips it anyway rather
 than relying on that.
 
-The stamp is applied at the storage boundary in `saves-store.ts`, so quick slots, manual saves
+The stamp is applied at the storage boundary in `apps/desktop/src/storage/saves-store`, so quick slots, manual saves
 and auto-saves are all covered by one write path. Saves written before this existed have no
 trailer and are treated as the baseline format.
 
@@ -92,5 +92,5 @@ region walks for real but mirrors that function's eight plain literals. A change
 those constants alone would not move the id.
 
 That is covered from the other side: the renderer compares the snapshot length the core
-actually wrote against the length this build declares, and logs loudly on a mismatch the first
+wrote against the length this build declares, and logs loudly on a mismatch the first
 time anything is saved.

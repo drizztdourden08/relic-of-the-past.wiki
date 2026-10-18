@@ -5,7 +5,7 @@
 module or dungeon submodule transition has just finished, replacing what used to be a
 polling loop in the navigation widget's auto mode.
 
-**Source:** `core/game-hooks/transition_events.c` (C side), `apps/web/src/lib/game/events/`
+**Source:** `core/game-hooks/transition_events.c` (C side), `packages/game-core/src/events/`
 (TS bridge).
 
 ## Why an event instead of polling a flag
@@ -23,7 +23,7 @@ settled, since room tags and door processing only run then.
 ## Behind a setting
 
 Gated on the **Developer Tools** master flag (`kFeatures0_DeveloperTools`), off by default,
-under Profile → Developer. Off, `GameHook_ModuleFrameEnd` returns immediately, before doing
+in the Developer section of the profile. Off, `GameHook_ModuleFrameEnd` returns immediately, before doing
 anything else, exactly like the haptics gate. No `EM_ASM`, no host-call, no cost beyond the
 flag check.
 
@@ -52,7 +52,7 @@ const unsubscribe = subscribeTransitionSettled((event) => {
 ```
 
 The bridge installs `window.__onTransitionSettled` once per game session (wired into
-`lifecycle.ts` alongside the tracker and haptic bridges), and fans out to every subscriber.
+`apps/desktop/src/game/lifecycle` alongside the tracker and haptic bridges), and fans out to every subscriber.
 Subscribing when the setting is off is harmless: the callback is never invoked.
 
 ## Known gap

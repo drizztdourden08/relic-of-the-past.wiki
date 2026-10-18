@@ -24,6 +24,6 @@ minimaps, pathfinding, and the dev editors.
 
 The widget pulls collision grids, doors, stairs, and navigation tables from the core through the bridge.
 See the [rooms](Hooks-State-Queries-Rooms), [navigation tables](Hooks-State-Queries-Navigation),
-and [sprites](Hooks-State-Queries-Sprites) hooks. The pure logic lives in `shared/game/navigation/`
-([Architecture → Navigation](Architecture-Navigation)), and overlay state is in
-`stores/navigation-overlay-store.ts`.
+and [sprites](Hooks-State-Queries-Sprites) hooks. The pure logic lives in `packages/navigation/src/`
+([Navigation architecture](Architecture-Navigation)), and overlay state is in
+`apps/desktop/src/stores/navigation-overlay-store/`.

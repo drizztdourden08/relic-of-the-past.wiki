@@ -4,57 +4,65 @@
 ## Prerequisites
 
 - Node.js ≥ 24 (see [`.nvmrc`](https://github.com/drizztdourden08/relic-of-the-past/blob/master/.nvmrc)).
+- pnpm 10. Run `corepack enable` once and Node provides the version `package.json` pins in
+  `packageManager`. The repo is a pnpm workspace, and `pnpm install` installs every package in it.
 - A legally obtained *A Link to the Past* ROM, supplied at runtime and kept out of commits.
 - Emscripten SDK (Windows; at `third_party/emsdk` in the main checkout, or `$EMSDK`; version pinned in `package.json`). The WASM core
-  is gitignored, not committed. `npm run dev` / `npm run build` auto-build it on first run, and
+  is gitignored, not committed. `pnpm run dev` / `pnpm run build` auto-build it on first run, and
   again whenever C under `core/` changes, via the `ensure-wasm` pre-step. See
   [Building the WASM Core](Contributing-Building-WASM).
 
 ## Run & build
 
 ```bash
-npm install          # install deps; auto-fetches the Electron binary (ensure-electron)
-npm run dev          # electron-vite dev server + Electron (auto-builds WASM if missing/stale)
-npm run build        # production build (electron-vite), auto-builds WASM too
-npm run build:win    # packaged build (see package.json for :mac / :linux)
+pnpm install          # install deps; brock dev, build and start fetch the Electron binary when it is missing
+pnpm run dev          # brock dev in apps/desktop: dev server + Electron (auto-builds WASM if missing/stale)
+pnpm run build        # packaged build for this OS (brock package in apps/desktop), auto-builds WASM too
+pnpm run build:web    # brock web build in apps/desktop: the renderer alone, into apps/desktop/dist/web
 ```
 
-`npm install` runs `ensure-electron` (re-fetches Electron's native binary if a bare `node_modules`
-left it out), and `dev`/`build` run `ensure-wasm` first. That is a fast mtime check, and it rebuilds the
-WASM core only when it's missing or a C source changed. Force a WASM rebuild with `npm run ensure-wasm`.
+`dev` and `build` run `ensure-wasm` first. That is a fast mtime check, and it rebuilds the
+WASM core only when it's missing or a C source changed. Force a WASM rebuild with `pnpm run ensure-wasm`.
 
 For testing, always launch so the app never steals focus or makes noise:
 
 ```bash
-npm run dev -- -- --no-focus --muted
+pnpm run dev -- --no-focus --muted
 ```
 
 ## Local ports
 
 Every local server the project runs sits in one fixed block of ports. The base and each role
-are defined once, in `shared/config/ports.constants.ts`; nothing else writes a port number.
+are defined once, in `packages/hub-contracts/src/ports/ports.constants.ts`; nothing else writes a port number.
 
 | Offset | Role |
 |---|---|
-| +0 | the app's renderer dev server (`npm run dev`) |
+| +0 | the app's renderer dev server (`pnpm run dev`) |
 | +1 | reserved for a component catalogue |
-| +2 | the Sanctuary site (`npm run sanctuary:dev`) |
-| +3 | the Sanctuary API (`npm run sanctuary:api`), which the site proxies `/api` to |
+| +2 | the Sanctuary site (`pnpm --filter @rotp/sanctuary dev`) |
+| +3 | the Sanctuary API (`pnpm --filter @rotp/sanctuary-api dev`), which the site proxies `/api` to |
 | +4 | a static file server, for testing install manifests |
 | +5 | the mGBA Lua socket tracer |
-| +6 to +9 | free for other project tools |
+| +6 | the Hookshop site (`pnpm --filter @rotp/store dev`) |
+| +7 | the Hookshop API (`pnpm --filter @rotp/store-api dev`), which the store proxies `/api` to |
+| +8 to +9 | free for other project tools |
+
+The two sites are Brock side web apps: each `brock.site.ts` names its offset and its API's
+offset, and these must match the roles above. An API's `dev` script serves its bundle
+(`pnpm run bundle` first) on its own offset.
 
 A worktree can carry a `.rotp-port-slot` file holding a slot number N (or set
 `ROTP_PORT_SLOT`); the whole block then moves up by 10 x N, so two checkouts never ask for
-the same port. The main checkout is slot 0. The dev servers use `strictPort`, so a port
+the same port. The sites and their APIs read Brock's `.brock-port-slot` (or `BROCK_PORT_SLOT`)
+instead, which a worktree carries with the same slot. The main checkout is slot 0. The dev servers use `strictPort`, so a port
 already in use stops them with an error instead of moving them somewhere unexpected.
 
 ## Quality gate
 
 ```bash
-npm run lint     # tsc --noEmit && eslint .
-npm run analyze  # classify + lint ALL file types (analyze:diff / :ci / :tag variants)
-npm run ci       # tsc + eslint + repo analysis (what CI runs)
+pnpm run lint     # tsc --noEmit && eslint .
+pnpm run analyze  # tag and size check of every file type (analyze:diff / :ci / :tag variants)
+pnpm run ci       # tsc + eslint + state format check + repo analysis
 ```
 
 A PostToolUse lint hook flags coding-standard violations on every edit, and a Stop hook gates changed
@@ -73,12 +81,12 @@ app extracts what it needs locally. See [Quick Start](Getting-Started-Quick-Star
 |------|------|
 | `core/zelda3/` | Vendored C decompilation (treat as upstream). |
 | `core/game-hooks/` · `core/wasm-build/` | Our C hook layer + Emscripten build. |
-| `apps/web/src/` | React renderer (`lib/game/` is the bridge; `stores/`, `ui/`). |
+| `apps/desktop/src/` | React renderer (`game/`, `stores/`, `views/`, `widgets/`, `hud/`). |
 | `apps/desktop/electron/` | Main process + preload ([Electron & IPC](Architecture-Electron-IPC)). |
-| `shared/` | Pure code shared by renderer + electron ([asset-extraction](Architecture-Asset-Extraction), [navigation](Architecture-Navigation), types). |
-| `tests/` · `scripts/` · `docs/` | Tests, build helpers, documentation. |
+| `packages/` | Workspace packages shared by renderer + electron, imported as `@rotp/*`: `game-core` (the WASM bridge), [asset-extraction](Architecture-Asset-Extraction), [navigation](Architecture-Navigation), `game-data`, and more. |
+| `tests/` · `tooling/` · `docs/` | Test fixtures and the coverage registry (each package and app keeps its tests in its own `tests/` folder), one package per repo tool under `tooling/<tool>/`, documentation. |
 
-Path aliases: `@shared/*` → `shared/`, `@app/*` → `apps/web/src/`. See the
+The path alias `@app/*` points at `apps/desktop/src/`. See the
 [Architecture overview](Architecture-Overview) for zones and dependency invariants.
 
 ## The private companion repository (optional)
@@ -86,25 +94,25 @@ Path aliases: `@shared/*` → `shared/`, `@app/*` → `apps/web/src/`. See the
 Some material this project uses is derived from the original game and is not tracked in
 this repository: the named save states the end-to-end tests load. Those live in a
 separate **private** repository and are copied into place on demand. The record dataset
-itself is not one of them: `shared/game/data/records/` (screens, connections, checks,
+itself is not one of them: `packages/game-data/src/data/records/` (screens, connections, checks,
 items, actors and the rest) is an ordinary tracked directory in this repository, and
 needs no access to the private one.
 
 **You do not need the private repository.** Without access:
 
 - the app builds and runs, with the full record dataset already in place,
-- `npm run lint` and the unit tests pass,
+- `pnpm run lint` and the unit tests pass,
 - the end-to-end tests that need a save state report as *skipped*.
 
 The private repository is a **sibling checkout**, not something this repository clones.
 Put it beside this one as `../rotp-vault`, or point `ROTP_VAULT_DIR` at it. Inside it,
 the `tree/` folder mirrors this repository's own paths, so a file at
-`tree/shared/game/data/records/areas.ts` lands at `shared/game/data/records/areas.ts`.
+`tree/tests/fixtures/save-states/intro.sav` lands at `tests/fixtures/save-states/intro.sav`.
 The path is the whole mapping; there is nothing else to configure, and anything the
 vault keeps outside `tree/` is never touched.
 
 ```bash
-npm run vault:sync
+pnpm run vault:sync
 ```
 
 Sync runs **both ways**. It indexes both sides by content, compares them against the
@@ -114,22 +122,22 @@ checkout, and a deletion on either side is carried across. Anything edited on *b
 sides since the last sync is a conflict, so it is reported and left alone. Writes into the
 vault are committed there on its current branch; pushing them onward is left to you.
 
-It also runs automatically after `npm install`, and is a no-op with a single line of
+It also runs automatically after `pnpm install`, and is a no-op with a single line of
 output when you have no access, and it never fails a build. To see what would change
 without writing anything:
 
 ```bash
-npm run vault:status
+pnpm run vault:status
 ```
 
 To settle conflicts wholesale, declare a winner:
 
 ```bash
-npm run vault:force-pull
+pnpm run vault:force-pull
 ```
 
 ```bash
-npm run vault:force-push
+pnpm run vault:force-push
 ```
 
 Access is granted per contributor; ask the repository owner if you need it.

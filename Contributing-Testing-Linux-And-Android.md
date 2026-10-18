@@ -2,16 +2,16 @@
 # Testing on a Linux VM & Android emulator
 
 Push a testing build of the app to a Linux VM and an Android emulator from a
-Windows dev box. The tooling lives in `scripts/deploy/`.
+Windows dev box. The tooling lives in `tooling/deploy/`.
 
 ## Commands
 
 ```powershell
-npm run push:linux                    # build and launch on the VM
-npm run push:linux -- --build-only    # build the Linux AppImage only
-npm run emulator:start                # boot the Android emulator
-npm run push:android                  # build, install, and launch on the emulator
-npm run push:android -- --apk <path>  # install a prebuilt APK
+pnpm push:linux                    # build and launch on the VM
+pnpm push:linux --build-only       # build the Linux AppImage only
+pnpm emulator:start                # boot the Android emulator
+pnpm push:android                  # build, install, and launch on the emulator
+pnpm push:android --apk <path>     # install a prebuilt APK
 ```
 
 ## Test ROMs
@@ -25,15 +25,16 @@ Put ROMs in `./test-roms` (gitignored; created automatically). On each deploy:
 
 1. Install **VirtualBox 7+** and the **Extension Pack**.
 2. Create a VM and install **Ubuntu 26.04 LTS Desktop**.
-3. Add a Host-Only network: **File → Tools → Network Manager → Host-only Networks →
-   Create** (gives `VirtualBox Host-Only Ethernet Adapter`, `192.168.56.1`).
-4. VM **Settings → Network**:
+3. Add a Host-Only network: open **File**, then **Tools**, **Network Manager**,
+   **Host-only Networks**, and **Create** (gives `VirtualBox Host-Only Ethernet Adapter`,
+   `192.168.56.1`).
+4. In the VM's **Settings**, open **Network**:
    - **Adapter 1 = NAT** (internet).
-   - **Adapter 2 = Host-Only Adapter** → `VirtualBox Host-Only Ethernet Adapter`.
+   - **Adapter 2 = Host-Only Adapter**, attached to `VirtualBox Host-Only Ethernet Adapter`.
 5. Install the VirtualBox Guest Additions, then reboot.
 6. In the VM, run `setup-vm-runtime.sh`, then `vm-harden.sh`. This sets up sshd, DNS,
    the Host-Only static IP `192.168.56.50`, and auto-mounts `~/test-roms`.
-7. On Windows, copy `scripts/deploy/vm.example.json` to `vm.json` and set `vmName`,
+7. On Windows, copy `tooling/deploy/vm.example.json` to `vm.json` and set `vmName`,
    plus `host` (`192.168.56.50`), `user`, and `identityFile` (an SSH key authorized
    on the VM).
 

@@ -15,7 +15,7 @@ frame, giving overworld scenes depth and ambient lighting.
 
 ## The Shadow Editor (dev tool)
 
-Opened from the title bar (dev), it lets you author the per-screen data:
+Open it from Widgets, Shadow Editor, Open kit (developer tools on, a game running). The kit docks the Shadow Editor panel and the Shadow Elements list around the game and draws the shapes over the picture. It lets you author the per-screen data:
 
 - **Tools:** select, heightmap, and light editing.
 - **Heightmap elements:** rectangles, polygons, freehand shapes; per-element height (presets
@@ -25,7 +25,7 @@ Opened from the title bar (dev), it lets you author the per-screen data:
 - **Undo/redo:** 20-level history.
 
 Projects are stored per screen and saved through the Electron `shadow-casting` IPC domain; editor
-state lives in `stores/shadow-editor-store.ts`. Runtime loads each screen's heightmap + lighting and
+state lives in `apps/desktop/src/stores/shadow-editor-store`. Runtime loads each screen's heightmap + lighting and
 renders the overlay.
 
 > Heavier than the other enhancements. Leave it off if you want pixel-pure output. See

@@ -1,5 +1,5 @@
 <!-- @layer docs @kind doc -->
-**[🏠 Home](Home)**
+**[Home](Home)**
 
 **Getting Started**
 
@@ -71,6 +71,7 @@
 - [Audio](Hooks-Audio)
 - [Save / Load / I-O](Hooks-Save-Load-IO)
 - [Item Overrides](Hooks-Item-Overrides)
+- [Host Menu & Gear](Hooks-Host-Menu)
 - [Callbacks](Hooks-Callbacks)
 
 **Contributing**
@@ -84,6 +85,7 @@
 - [Testing](Contributing-Testing)
 - [Design System](Contributing-Design-System)
 - [Design Language](Contributing-Design-Language)
+- [HUD Layouts & Glyph Packs](Contributing-HUD-Layouts)
 
 **Legal**
 
