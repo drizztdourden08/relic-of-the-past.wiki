@@ -78,6 +78,7 @@ Add a note to the page of the package or area that holds the file, under a headi
 | [apps/sanctuary](Architecture-Code-Notes-Apps-Sanctuary) | 51 |
 | [apps/store-api](Architecture-Code-Notes-Apps-Store-API) | 66 |
 | [apps/store](Architecture-Code-Notes-Apps-Store) | 93 |
+| [apps/website](Architecture-Code-Notes-Apps-Website) | 6 |
 
 ## Repo
 
