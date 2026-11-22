@@ -38,15 +38,15 @@ Add a note to the page of the package or area that holds the file, under a headi
 | Page | Notes |
 |---|---|
 | [apps/desktop/src/composites](Architecture-Code-Notes-Apps-Desktop-Src-Composites) | 11 |
-| [apps/desktop/src/compounds](Architecture-Code-Notes-Apps-Desktop-Src-Compounds) | 118 |
+| [apps/desktop/src/compounds](Architecture-Code-Notes-Apps-Desktop-Src-Compounds) | 119 |
 | [apps/desktop/src/data-inspector](Architecture-Code-Notes-Apps-Desktop-Src-Data-Inspector) | 21 |
 | [apps/desktop/src/game](Architecture-Code-Notes-Apps-Desktop-Src-Game) | 106 |
-| [apps/desktop/src/hooks](Architecture-Code-Notes-Apps-Desktop-Src-Hooks) | 39 |
+| [apps/desktop/src/hooks](Architecture-Code-Notes-Apps-Desktop-Src-Hooks) | 40 |
 | [apps/desktop/src/hud-layout-editing](Architecture-Code-Notes-Apps-Desktop-Src-HUD-Layout-Editing) | 56 |
 | [apps/desktop/src/hud](Architecture-Code-Notes-Apps-Desktop-Src-HUD) | 7 |
 | [apps/desktop/src/input](Architecture-Code-Notes-Apps-Desktop-Src-Input) | 6 |
 | [apps/desktop/src/ipc](Architecture-Code-Notes-Apps-Desktop-Src-IPC) | 11 |
-| [apps/desktop/src/language-editor](Architecture-Code-Notes-Apps-Desktop-Src-Language-Editor) | 105 |
+| [apps/desktop/src/language-editor](Architecture-Code-Notes-Apps-Desktop-Src-Language-Editor) | 104 |
 | [apps/desktop/src/msu-studio](Architecture-Code-Notes-Apps-Desktop-Src-MSU-Studio) | 77 |
 | [apps/desktop/src/nav-widget](Architecture-Code-Notes-Apps-Desktop-Src-Nav-Widget) | 27 |
 | [apps/desktop/src/navigation-overlay](Architecture-Code-Notes-Apps-Desktop-Src-Navigation-Overlay) | 12 |
@@ -59,7 +59,7 @@ Add a note to the page of the package or area that holds the file, under a headi
 | [apps/desktop/src/title](Architecture-Code-Notes-Apps-Desktop-Src-Title) | 17 |
 | [apps/desktop/src/views/CheatsWidget](Architecture-Code-Notes-Apps-Desktop-Src-Views-Cheats-Widget) | 38 |
 | [apps/desktop/src/views/DataInspector](Architecture-Code-Notes-Apps-Desktop-Src-Views-Data-Inspector) | 45 |
-| [apps/desktop/src/views/DataManager](Architecture-Code-Notes-Apps-Desktop-Src-Views-Data-Manager) | 35 |
+| [apps/desktop/src/views/DataManager](Architecture-Code-Notes-Apps-Desktop-Src-Views-Data-Manager) | 36 |
 | [apps/desktop/src/views/GameSession](Architecture-Code-Notes-Apps-Desktop-Src-Views-Game-Session) | 28 |
 | [apps/desktop/src/views/HudLayoutEditor](Architecture-Code-Notes-Apps-Desktop-Src-Views-HUD-Layout-Editor) | 130 |
 | [apps/desktop/src/views/InputTester](Architecture-Code-Notes-Apps-Desktop-Src-Views-Input-Tester) | 7 |
